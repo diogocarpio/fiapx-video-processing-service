@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: fiapx-video-processing-service
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+app:
+  messaging:
+    video-queue: ${VIDEO_QUEUE:video.process.requested}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
